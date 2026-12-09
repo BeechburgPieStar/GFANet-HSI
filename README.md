@@ -124,23 +124,6 @@ Mean ± standard deviation over ten random seeds (`tau_h = 1.0`).
 
 The checkpoints in `weights/` correspond to these best settings (`tau_l = 0.3` for Houston and `tau_l = 0.5` for Pavia).
 
-## Note on `tau_h`
-
-All results above use `tau_h = 1.0`. On Houston13 → Houston18 with `tau_l = 0.3`, `tau_h = 0.6` gives better results:
-
-| `tau_h` | OA (%) | AA (%) | κ (%) |
-|---|---|---|---|
-| 0.6 | **76.40 ± 1.96** | **76.74 ± 3.37** | **63.04 ± 1.50** |
-| 1.0 (default) | 76.14 ± 2.31 | 71.74 ± 5.07 | 61.40 ± 3.09 |
-
-To use this setting:
-
-```bash
-python train.py --data_root ./data --output_dir ./results/Houston13toHouston18/tau_h_0.6/seed_0 \
-    --source Houston13 --target Houston18 --source_train_ratio 0.8 \
-    --tau_l 0.3 --tau_h 0.6 --seed 0
-```
-
 ## Citation
 
 The citation information will be provided after the paper is accepted.
